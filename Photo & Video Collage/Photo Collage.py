@@ -18,7 +18,7 @@ bottomRow = np.hstack((image3, image4))
 
 collage = np.vstack((topRow, bottomRow))
 
-cv2.imwrite('Photo Collage.png', collage)
+cv2.imwrite('Classwork\Photo & Video Collage\Images\Photo Collage.png', collage)
 
 cv2.imshow('Collage', collage)
 cv2.waitKey(0)

@@ -1,4 +1,6 @@
-import cv2, numpy as np, os
+import cv2
+import numpy as np
+import os
 
 imageFolder = 'Classwork\Photo & Video Collage\Images'
 imageNames = []
@@ -18,6 +20,19 @@ else:
     for imageName in imageNames:
         imagePath = os.path.join(imageFolder, imageName)
         image = cv2.imread(imagePath)
-        image = cv2.resize((width, height)) 
+        image = cv2.resize(image, (width, height))
+        images.append(image)
 
-print(imageNames)
+    videoFile = cv2.VideoWriter('Classwork\Photo & Video Collage\Images\Video Collage.avi', cv2.VideoWriter_fourcc(*'XVID'), 1, (width, height))
+
+    #Wrting each image as a frame on video file
+    for i in images:
+        videoFile.write(i)
+
+    videoFile.release()
+
+    for i in images:
+        cv2.imshow('Video', i)
+        cv2.waitKey(1000)
+
+cv2.destroyAllWindows()
